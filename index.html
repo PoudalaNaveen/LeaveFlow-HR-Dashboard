@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeaveFlow - HR Leave Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>LeaveFlow</h1>
+
+        <p>HR Leave Management Dashboard</p>
+
+        <button id="themeToggle">
+            🌙 Dark Mode
+        </button>
+
+    </header>
+
+    <!-- Dashboard -->
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h2 id="totalEmployees">0</h2>
+            <p>Total Employees</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalRequests">0</h2>
+            <p>Total Requests</p>
+        </div>
+
+        <div class="card">
+            <h2 id="approvedLeaves">0</h2>
+            <p>Approved</p>
+        </div>
+
+        <div class="card">
+            <h2 id="pendingLeaves">0</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="card">
+            <h2 id="rejectedLeaves">0</h2>
+            <p>Rejected</p>
+        </div>
+
+    </section>
+
+    <!-- Leave Form -->
+
+    <section class="form-container">
+
+        <h2>Apply Leave</h2>
+
+        <input
+            type="text"
+            id="empName"
+            placeholder="Employee Name"
+        >
+
+        <input
+            type="text"
+            id="empId"
+            placeholder="Employee ID"
+        >
+
+        <select id="leaveType">
+
+            <option>Casual Leave</option>
+
+            <option>Sick Leave</option>
+
+            <option>Annual Leave</option>
+
+            <option>Work From Home</option>
+
+        </select>
+
+        <input
+            type="date"
+            id="startDate"
+        >
+
+        <input
+            type="date"
+            id="endDate"
+        >
+
+        <textarea
+            id="reason"
+            placeholder="Reason for Leave"
+        ></textarea>
+
+        <button onclick="addLeaveRequest()">
+            Submit Request
+        </button>
+
+    </section>
+
+    <!-- Search -->
+
+    <section class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Employee..."
+            onkeyup="searchRequests()"
+        >
+
+    </section>
+
+    <!-- Status Filters -->
+
+    <section class="filter-section">
+
+        <button onclick="filterRequests('all')">
+            All
+        </button>
+
+        <button onclick="filterRequests('pending')">
+            Pending
+        </button>
+
+        <button onclick="filterRequests('approved')">
+            Approved
+        </button>
+
+        <button onclick="filterRequests('rejected')">
+            Rejected
+        </button>
+
+    </section>
+
+    <!-- Leave Requests -->
+
+    <section class="request-section">
+
+        <h2>Leave Requests</h2>
+
+        <div id="requestContainer"></div>
+
+        <p id="emptyState">
+            No leave requests found.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            LeaveFlow v1.0 | Developed by Poudala Naveen
+        </p>
+
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
